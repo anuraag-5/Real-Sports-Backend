@@ -1,0 +1,23 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+
+model users {
+  id        String   @id   @default(uuid())
+  email     String
+  password  String
+  name      String
+  age       String
+}
+
+model sports {
+  id        String   @id   @default(uuid())
+  name      String
+}
