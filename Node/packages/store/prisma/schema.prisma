@@ -9,15 +9,46 @@ datasource db {
 }
 
 
-model users {
-  id        String   @id   @default(uuid())
+model players {
+  id        String             @id   @default(uuid())
   email     String
   password  String
   name      String
   age       String
 }
 
-model sports {
-  id        String   @id   @default(uuid())
+model owners {
+  id        String             @id   @default(uuid())
+  email     String
+  password  String
   name      String
+  turfs     turfs[]
+}
+
+model sports {
+  id        String             @id   @default(uuid())
+  name      String
+  turfs     sports_turfs[]
+}
+
+model turfs {
+  id        String             @id   @default(uuid())
+  name      String
+  pincode   Int
+  city      String
+  state     String
+  address   String
+  ownerId   String
+  bookable  Boolean            @default(false)
+  Owner     owners             @relation(fields: [ownerId], references: [id])
+  image     String[]
+  sports    sports_turfs[]
+}
+
+model sports_turfs {
+  id        String             @id @default(uuid())
+  sportId   String
+  turfId    String
+  Sport     sports             @relation(fields: [sportId], references: [id])
+  Turf      turfs              @relation(fields: [turfId], references: [id])
 }
