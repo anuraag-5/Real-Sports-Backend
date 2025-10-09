@@ -41,7 +41,7 @@ model turfs {
   ownerId   String
   bookable  Boolean            @default(false)
   Owner     owners             @relation(fields: [ownerId], references: [id])
-  image     String[]
+  images    String[]
   sports    sports_turfs[]
 }
 
